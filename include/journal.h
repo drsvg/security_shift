@@ -24,7 +24,6 @@ string presetName(int level);
 
 void validateSettings(const ShiftSettings& settings);
 
-// Одна строка журнала
 struct LogLine {
     int number;            
     int timeSec;        
