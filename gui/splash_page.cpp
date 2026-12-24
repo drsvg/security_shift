@@ -1,4 +1,4 @@
-#include "splash_page.h"
+    #include "splash_page.h"
 #include "assets.h"
 #include "theme.h"
 #include "app_error.h"
@@ -16,10 +16,6 @@ SplashPage::SplashPage(AppContext* context, QWidget* parent)
         logoLabel->setPixmap(logo.scaledToWidth(560, Qt::SmoothTransformation));
     }
 
-    QLabel* title = new QLabel("ТЕСТ БЕЗОПАСНОСТИ");
-    title->setObjectName("bigTitle");
-    title->setAlignment(Qt::AlignCenter);
-
     QLabel* subtitle = new QLabel("Журнал событий  ·  Смена аналитика");
     subtitle->setObjectName("subtitle");
     subtitle->setAlignment(Qt::AlignCenter);
@@ -32,18 +28,20 @@ SplashPage::SplashPage(AppContext* context, QWidget* parent)
 
     promptLabel = new QLabel("Нажмите любую клавишу, чтобы продолжить");
     promptLabel->setAlignment(Qt::AlignCenter);
+    QSizePolicy promptPolicy = promptLabel->sizePolicy();
+    promptPolicy.setRetainSizeWhenHidden(true);
+    promptLabel->setSizePolicy(promptPolicy);
     promptLabel->setVisible(false);
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->addStretch(2);
     layout->addWidget(logoLabel);
-    layout->addWidget(title);
     layout->addWidget(subtitle);
     layout->addSpacing(30);
     layout->addWidget(bootLabel, 0, Qt::AlignHCenter);
     layout->addStretch(2);
     layout->addWidget(promptLabel);
-    layout->addSpacing(40);
+    layout->addSpacing(90);
 
     bootTimer = new QTimer(this);
     connect(bootTimer, &QTimer::timeout, this, &SplashPage::showNextLine);
