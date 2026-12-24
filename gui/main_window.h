@@ -15,6 +15,10 @@ private:
     AppContext* ctx;
     QStackedWidget* stack;
     vector<Page*> pages;
+    QWidget* foreground;   
+    
+protected:
+    void resizeEvent(QResizeEvent* event) override;
 
 public:
     MainWindow(AppContext* context, QWidget* parent = nullptr);
