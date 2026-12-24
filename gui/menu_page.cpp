@@ -3,6 +3,7 @@
 #include "theme.h"
 #include "app_error.h"
 #include <QApplication>
+#include <QResizeEvent>
 #include <QVBoxLayout>
 using namespace std;
 
@@ -10,11 +11,8 @@ MenuPage::MenuPage(AppContext* context, QWidget* parent)
     : Page("bg_main", parent), ctx(context) {
 
     QFrame* panel = new QFrame();
-    panel->setObjectName("panel");
+    panel->setObjectName("menuPanel");
     panel->setFixedWidth(470);
-
-    QLabel* title = new QLabel("ГЛАВНОЕ МЕНЮ");
-    title->setObjectName("title");
 
     userLabel = new QLabel();
     userLabel->setObjectName("subtitle");
@@ -30,7 +28,6 @@ MenuPage::MenuPage(AppContext* context, QWidget* parent)
     QVBoxLayout* layout = new QVBoxLayout(panel);
     layout->setContentsMargins(32, 28, 32, 28);
     layout->setSpacing(10);
-    layout->addWidget(title);
     layout->addWidget(userLabel);
     layout->addWidget(statsLabel);
     layout->addSpacing(14);
@@ -57,6 +54,13 @@ QPushButton* MenuPage::makeButton(const QString& text, const QString& iconName) 
     button->setCursor(Qt::PointingHandCursor);
     button->setMinimumHeight(46);
     return button;
+}
+
+void MenuPage::resizeEvent(QResizeEvent* event) {
+    Page::resizeEvent(event);
+    if (layout() != nullptr) {
+        layout()->setContentsMargins(0, height() / 5, 0, 0);
+    }
 }
 
 void MenuPage::onShow() {
