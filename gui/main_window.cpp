@@ -8,14 +8,44 @@
 #include "review_page.h"
 #include "protocol_page.h"
 #include "library_page.h"
+#include "assets.h"
+#include <QPainter>
+#include <QPixmap>
 using namespace std;
+
+class ForegroundOverlay : public QWidget {
+private:
+    QPixmap original;
+    QPixmap scaled;
+
+public:
+    ForegroundOverlay(QWidget* parent) : QWidget(parent) {
+        original = Assets::pixmap("fg");
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_NoSystemBackground);
+        setFocusPolicy(Qt::NoFocus);
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override {
+        if (original.isNull()) {
+            return;
+        }
+
+        if (scaled.size() != size()) {
+            scaled = original.scaled(size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        }
+        QPainter painter(this);
+        painter.drawPixmap(0, 0, scaled);
+    }
+};
 
 MainWindow::MainWindow(AppContext* context, QWidget* parent)
     : QMainWindow(parent), ctx(context) {
     setWindowTitle("Тест безопасности");
     resize(1280, 720);
-    setMinimumSize(1000, 640);
-
+    setMinimumSize(1180, 680);
+    
     stack = new QStackedWidget();
     setCentralWidget(stack);
 
@@ -33,7 +63,18 @@ MainWindow::MainWindow(AppContext* context, QWidget* parent)
         stack->addWidget(pages[i]);
         connect(pages[i], &Page::navigate, this, &MainWindow::showPage);
     }
+
+    foreground = new ForegroundOverlay(this);
+    foreground->setGeometry(0, 0, width(), height());
+    foreground->raise();
+
     showPage(PAGE_SPLASH);
+}
+
+void MainWindow::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    foreground->setGeometry(0, 0, width(), height());
+    foreground->raise();
 }
 
 Page* MainWindow::page(int id) {
