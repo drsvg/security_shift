@@ -25,6 +25,9 @@ private:
 private slots:
     void switchUser();
 
+protected:
+    void resizeEvent(QResizeEvent* event) override;
+
 public:
     MenuPage(AppContext* context, QWidget* parent = nullptr);
     void onShow() override;
